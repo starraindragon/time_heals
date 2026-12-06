@@ -14,7 +14,7 @@ Items are registered by the pack's KubeJS scripts; this mod only supplies what K
 chaotic damage detection, the Time Confusion effect, block-entity time acceleration,
 and an in-game GuideME guide.
 
-- Minecraft `1.21.1` · NeoForge `21.1.248+` · Mod ID `time_heals` · Version `1.2.1`
+- Minecraft `1.21.1` · NeoForge `21.1.248+` · Mod ID `time_heals` · Version `1.2.2`
 
 ---
 
@@ -212,7 +212,7 @@ accelerationDisplayRange = 5.0
 ./gradlew build
 ```
 
-产物：`build/libs/time_heals-1.2.1.jar`
+产物：`build/libs/time_heals-1.2.2.jar`
 
 ### dev 运行约定
 
@@ -246,6 +246,12 @@ GuideME、Jade、**JEI**（用于检查融合合成配方）。
 - 裁决器的伤害写入为 53000；若你改过 DE 的 `guardianShield` / `guardianHealth` 配置，需要同步调整。
 
 ## 变更记录
+
+### 1.2.2
+
+- 新增：**时间侵蚀伤害归因到玩家** —— 记录最后一次用时间武器命中该生物的玩家，侵蚀致死时 `source.getEntity()` 能拿到人，FTB Quests 等按击杀来源检测的任务可正常计数；
+- 改动：记录的攻击者离线或已死亡时，退化为目标 64 格内最近的玩家（与裁决器的启动者解析同一策略）；
+- 未变：侵蚀仍绕过护甲/抗性/吸收/护盾，非致死的部分不产生受伤事件。
 
 ### 1.2.1
 

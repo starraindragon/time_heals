@@ -66,6 +66,7 @@ public final class TimeHealsEvents {
         }
         if (victim instanceof Mob mob) {
             TimeEffects.TimeHealsLayers.stackOnHit(mob);
+            TimeEffects.TimeHealsLayers.rememberAttacker(mob, player);
             // 凋零这类生物 addEffect 恒返回 false，挂不上效果 → 改用兜底追踪
             if (!mob.hasEffect(TimeEffects.TIME_CONFUSION)) {
                 TimeConfusionFallback.hit(mob);
@@ -100,6 +101,7 @@ public final class TimeHealsEvents {
             return;
         }
         TimeEffects.TimeHealsLayers.stackOnHit(mob);
+        TimeEffects.TimeHealsLayers.rememberAttacker(mob, player);
         if (!mob.hasEffect(TimeEffects.TIME_CONFUSION)) {
             TimeConfusionFallback.hit(mob);
         } else {

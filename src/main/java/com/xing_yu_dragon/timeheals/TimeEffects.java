@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -87,6 +88,9 @@ public final class TimeEffects {
 
         /** 持久化数据：当前层数（用于检测升级到第 3 层）。 */
         private static final String LAYER_TAG = "time_heals_layer";
+
+        /** 持久化数据：最后一次用时间武器命中该生物的玩家 UUID（侵蚀伤害归因用）。 */
+        private static final String ATTACKER_TAG = "time_heals_attacker";
 
         private TimeHealsLayers() {
         }
@@ -223,7 +227,31 @@ public final class TimeEffects {
             if (holder == null) {
                 return entity.level().damageSources().generic();
             }
-            return new DamageSource(holder);
+            Player attacker = lastAttacker(entity);
+            // 带上玩家归因：FTB Quests 等按 source.getEntity() 判定击杀归属
+            return attacker == null ? new DamageSource(holder) : new DamageSource(holder, attacker);
+        }
+
+        /** 记录最后一次用时间武器命中该生物的玩家，供侵蚀伤害归因。 */
+        public static void rememberAttacker(Mob mob, Player player) {
+            if (player == null) {
+                return;
+            }
+            mob.getPersistentData().putUUID(ATTACKER_TAG, player.getUUID());
+        }
+
+        /** 解析记录的玩家；离线/已死则退化为最近的玩家（与裁决器同一策略）。 */
+        private static Player lastAttacker(LivingEntity entity) {
+            if (!(entity.level() instanceof ServerLevel level)) {
+                return null;
+            }
+            if (entity.getPersistentData().hasUUID(ATTACKER_TAG)) {
+                Player found = level.getPlayerByUUID(entity.getPersistentData().getUUID(ATTACKER_TAG));
+                if (found != null && found.isAlive()) {
+                    return found;
+                }
+            }
+            return level.getNearestPlayer(entity.getX(), entity.getY(), entity.getZ(), 64.0D, false);
         }
 
         // ------------------------------------------------------------------
