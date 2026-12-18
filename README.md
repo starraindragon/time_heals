@@ -14,7 +14,7 @@ Items are registered by the pack's KubeJS scripts; this mod only supplies what K
 chaotic damage detection, the Time Confusion effect, block-entity time acceleration,
 and an in-game GuideME guide.
 
-- Minecraft `1.21.1` · NeoForge `21.1.248+` · Mod ID `time_heals` · Version `1.2.2`
+- Minecraft `1.21.1` · NeoForge `21.1.248+` · Mod ID `time_heals` · Version `1.2.3`
 
 ---
 
@@ -54,6 +54,7 @@ private static void time_heals$chaoticWeaponWhitelist(...) { ... }
 | III | 剥夺 AI + 无法移动，受到伤害 ×1.584，每秒损失 `max(当前生命 10%, 10)` | 60 秒 |
 
 - 第 III 层的侵蚀伤害直接修改生命值，**无视护甲、抗性、吸收与绝大多数减伤**；
+- 幻翼的飞行控制不读取 `MOVEMENT_SPEED` 属性，本模组直接修正其飞行速度：第 I 层降低 30%；第 II 层冻结移动但保留 AI（仍可攻击）；第 III 层由 `noAi` 禁止攻击并冻结移动；
 - 附带粒子与自定义字幕音效（`time_erosion` / `time_barrier_break`）。
 
 ### 3. 时间加速
@@ -212,7 +213,7 @@ accelerationDisplayRange = 5.0
 ./gradlew build
 ```
 
-产物：`build/libs/time_heals-1.2.2.jar`
+产物：`build/libs/time_heals-1.2.3.jar`
 
 ### dev 运行约定
 
@@ -246,6 +247,11 @@ GuideME、Jade、**JEI**（用于检查融合合成配方）。
 - 裁决器的伤害写入为 53000；若你改过 DE 的 `guardianShield` / `guardianHealth` 配置，需要同步调整。
 
 ## 变更记录
+
+### 1.2.3
+
+- 修复：幻翼不响应时间混乱减速——其 `PhantomMoveControl` 使用自己的速度字段，不读取 `MOVEMENT_SPEED` 属性，现按层数直接修正飞行速度；
+- 区分：第 II 层只冻结移动、保留 AI（仍可攻击）；第 III 层仍由 `noAi` 禁止攻击，并冻结移动。
 
 ### 1.2.2
 

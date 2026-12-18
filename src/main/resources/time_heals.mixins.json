@@ -12,6 +12,7 @@
     "EnderDragonChaosEffectMixin",
     "EndDragonFightBarAccess",
     "FusionCraftCaptureMixin",
+    "PhantomMoveControlMixin",
     "BrushableBlockTypeMixin",
     "BrushableRemainsMixin"
   ],
